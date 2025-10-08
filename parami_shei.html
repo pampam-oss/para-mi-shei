@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Declaración para Shei</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #c0392b, #e74c3c, #f39c12);
+            color: #fdfbf7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- SECCIÓN PRINCIPAL (HERO) --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #f1c40f;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #fdebd0;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-in-out 0.5s both;
+        }
+
+        /* --- REPRODUCTOR DE MÚSICA --- */
+        .music-player {
+            margin-bottom: 50px;
+        }
+
+        #playBtn {
+            background: linear-gradient(45deg, #f1c40f, #e67e22);
+            color: #2c3e50;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #playBtn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(241, 196, 15, 0.5);
+        }
+
+        /* --- SECCIÓN DE LA LETRA INTERACTIVA --- */
+        .lyrics-section {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lyrics-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #fdfbf7;
+            margin-bottom: 40px;
+        }
+
+        .interactive-lyrics {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lyric-block {
+            border: 2px solid rgba(253, 251, 247, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Ocultar el checkbox original */
+        .lyric-block input[type="checkbox"] {
+            display: none;
+        }
+
+        /* Estilo de la etiqueta (la caja cliqueable) */
+        .lyric-block label {
+            display: block;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #fdebd0;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .lyric-block label:hover {
+            background-color: rgba(241, 196, 15, 0.2);
+        }
+
+        /* Estilo cuando la caja está marcada */
+        .lyric-block input[type="checkbox"]:checked + label {
+            color: #f1c40f;
+            background-color: rgba(241, 196, 15, 0.1);
+        }
+
+        /* El párrafo de la letra, oculto por defecto */
+        .lyric-paragraph {
+            margin-top: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.6s ease, opacity 0.6s ease, padding 0.6s ease;
+        }
+
+        /* Mostrar el párrafo cuando la caja está marcada */
+        .lyric-block input[type="checkbox"]:checked ~ .lyric-paragraph {
+            max-height: 500px; /* Un valor lo suficientemente grande */
+            opacity: 1;
+            padding-top: 10px;
+        }
+
+        /* --- SECCIÓN DEL POEMA --- */
+        .poem-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #revealPoemBtn {
+            background: transparent;
+            color: #fdfbf7;
+            border: 2px solid #fdfbf7;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        #revealPoemBtn:hover {
+            background-color: #fdfbf7;
+            color: #c0392b;
+        }
+
+        #poem {
+            max-width: 600px;
+            margin: auto;
+            padding: 30px;
+            background: rgba(253, 251, 247, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(253, 251, 247, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #poem.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #poem h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #f1c40f;
+            margin-top: 0;
+        }
+
+        #poem p {
+            font-size: 1.2rem;
+            font-style: italic;
+            line-height: 1.9;
+        }
+        
+        /* --- ANIMACIÓN DE CORAZONES EN EL FONDO --- */
+        .hearts-background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(231, 76, 60, 0.4);
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Fondo animado -->
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <div class="container">
+        <!-- SECCIÓN PRINCIPAL -->
+        <section class="hero">
+            <h1>For Shei</h1>
+            <p>Un mensaje que se descubre al ritmo de mi corazón.</p>
+            
+            <div class="music-player">
+                <!-- IMPORTANTE: La canción debe estar en la misma carpeta y llamarse "el_gran_combo.mp3" -->
+                <audio id="loveSong" src="el_gran_combo.mp3"></audio>
+                <button id="playBtn">▶️ Poner Música de Fondo</button>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE LA LETRA INTERACTIVA -->
+        <section class="lyrics-section">
+            <h2>Ámame - El Gran Combo</h2>
+            <div class="interactive-lyrics">
+                
+                <div class="lyric-block">
+                    <input type="checkbox" id="lyric1">
+                    <label for="lyric1">💌 Toca para leer el primer sentimiento...</label>
+                    <p class="lyric-paragraph">
+                        Ya no sé como decirte que eres mi vida, mi encanto<br>
+                        Cuando intentas alejarte, ahí comienza mi llanto<br>
+                        Abrázame con ternura y suelta tu pelo largo<br>
+                        Que he de pensar que me dejas de frío y miedo me embargo
+                    </p>
+                </div>
+
+                <div class="lyric-block">
+                    <input type="checkbox" id="lyric2">
+                    <label for="lyric2">💌 Descubre la promesa de la noche...</label>
+                    <p class="lyric-paragraph">
+                        hasta que salga el alba vida mía<br>
+                        (Ámame) hasta que la luna se esconda<br>
+                        (Ámame) hasta que te vibre el cuerpo<br>
+                        (Ámame) ama, ama con furia, con furia loca
+                    </p>
+                </div>
+
+                <div class="lyric-block">
+                    <input type="checkbox" id="lyric3">
+                    <label for="lyric3">💌 Siente el miedo y el deseo...</label>
+                    <p class="lyric-paragraph">
+                        Cuando la noche es oscura, me espanto negra, me espanto<br>
+                        Es que yo solo no puedo vivir, si te quiero tanto<br>
+                        Me brotan ya los deseos, de amarte mucho, de amarte<br>
+                        La última vez que recuerdo el tiempo no fue bastante
+                    </p>
+                </div>
+
+                <div class="lyric-block">
+                    <input type="checkbox" id="lyric4">
+                    <label for="lyric4">💌 Escucha el ruego más profundo...</label>
+                    <p class="lyric-paragraph">
+                        Ámame con gran ternura, que luego la pasión se convierta en locura<br>
+                        Ven y dale calor, calor a mi invierno<br>
+                        Yo quiero que este amor sea eterno<br>
+                        Cariño comprende que estoy solo<br>
+                        No tengo a nadie y acompáñame
+                    </p>
+                </div>
+
+                <div class="lyric-block">
+                    <input type="checkbox" id="lyric5">
+                    <label for="lyric5">💌 El final: una declaración total...</label>
+                    <p class="lyric-paragraph">
+                        (Ámame toda la vida, ámame)<br>
+                        Quiéreme, bésame, abrázame<br>
+                        Siénteme, necesito de tu amor<br>
+                        Ámame en cámara lenta<br>
+                        Quiero sentirte y que tú me sientas<br>
+                        Sí, yo quiero que me sientas, sí, que nuestro amor prosiga<br>
+                        Que si se acaba se me acaba la vida
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DEL POEMA -->
+        <section class="poem-section">
+            <button id="revealPoemBtn">Leer un Poema para Shei</button>
+            <div id="poem">
+                <h2>Para Shei</h2>
+                <p>
+                    En el vasto universo de estrellas que hay en mi cielo,<br>
+                    una apareció, más brillante y más serena.<br>
+                    No fue un destello, fue una luz que se quedó,<br>
+                    y en su nombre, "Shei", mi mundo encontró su paz.<br><br>
+                    
+                    Eres la melodía que calma la tormenta,<br>
+                    el susurro dulce que el alma conforta.<br>
+                    Hoy, con estas notas y un verso sencillo,<br>
+                    te declaro mi amor, mi más profundo destino.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- LÓGICA DEL REPRODUCTOR DE MÚSICA (Simplificado) ---
+        const loveSong = document.getElementById('loveSong');
+        const playBtn = document.getElementById('playBtn');
+
+        playBtn.addEventListener('click', () => {
+            if (loveSong.paused) {
+                loveSong.play();
+                playBtn.textContent = '⏸️ Pausar Música';
+            } else {
+                loveSong.pause();
+                playBtn.textContent = '▶️ Poner Música de Fondo';
+            }
+        });
+
+        // --- LÓGICA PARA REVELAR EL POEMA ---
+        const revealPoemBtn = document.getElementById('revealPoemBtn');
+        const poem = document.getElementById('poem');
+
+        revealPoemBtn.addEventListener('click', () => {
+            poem.classList.toggle('visible');
+            if (poem.classList.contains('visible')) {
+                revealPoemBtn.textContent = 'Ocultar Poema';
+            } else {
+                revealPoemBtn.textContent = 'Leer un Poema para Shei';
+            }
+        });
+
+        // --- LÓGICA PARA LA ANIMACIÓN DE CORAZONES ---
+        const heartsBackground = document.getElementById('heartsBackground');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + '%';
+            const duration = Math.random() * 3 + 5;
+            heart.style.animationDuration = duration + 's';
+            const size = Math.random() * 20 + 10;
+            heart.style.fontSize = size + 'px';
+            heartsBackground.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createHeart, 300);
+
+    </script>
+</body>
+</html>
